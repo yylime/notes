@@ -27,5 +27,10 @@ O&m15213  # USG6000
 
 
 ## 思科
+### 3850 设置license
+```
+license boot level ipservicesk9
+license smart reservation
+```
 
 ## H3C
