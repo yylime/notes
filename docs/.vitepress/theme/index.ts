@@ -5,7 +5,6 @@ import DefaultTheme from 'vitepress/theme'
 import { createMediumZoomProvider } from './composables/useMediumZoom'
 
 import MLayout from './components/MLayout.vue'
-import MNavLinks from './components/MNavLinks.vue'
 
 import './styles/index.scss'
 
@@ -29,8 +28,6 @@ export default {
     createMediumZoomProvider(app, router)
 
     app.provide('DEV', process.env.NODE_ENV === 'development')
-
-    app.component('MNavLinks', MNavLinks)
 
     if (typeof window !== 'undefined') {
       watch(

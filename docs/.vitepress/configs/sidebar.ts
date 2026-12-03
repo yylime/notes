@@ -29,8 +29,7 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
         {
             text: '生活随笔',
             items: [
-                { text: '日常记录', link: '/life/daily' },
-                { text: '个人感悟', link: '/life/reflection' }
+                { text: '日常记录', link: '/life/daily' }
             ]
         }
     ],
@@ -42,12 +41,6 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
                 { text: 'bandwagon', link: '/vps/bandwagon' },
                 { text: 'V.PS', link: '/vps/vps' },
                 { text: 'VMISS', link: '/vps/vmiss' },
-            ]
-        },
-        {
-            text: 'Proxy Script',
-            items: [
-                { text: 'sing-box', link: '/vps/singbox' },
             ]
         }
     ]
