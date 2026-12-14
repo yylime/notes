@@ -20,6 +20,11 @@
 
 /* 首页样式修改 */
 .VPHero {
+  .image-src {
+    cursor: pointer;
+    transform-origin: center;
+  }
+
   .image-bg {
     opacity: 0.8;
     transition: opacity 1s ease;
@@ -27,6 +32,39 @@
   .image-container:hover .image-bg {
     opacity: 0.4;
   }
+}
+
+/* 首页入口卡片与最近更新 */
+.VPHome {
+  .VPHero {
+    padding-bottom: 32px;
+  }
+
+  .VPFeatures .VPFeature {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--vp-c-bg-soft), var(--vp-c-bg));
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .VPFeatures .VPFeature:hover {
+    border-color: var(--vp-c-brand-1);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgb(30 60 90 / 8%);
+  }
+
+  .vp-doc h2 {
+    margin-top: 44px;
+  }
+
+  .vp-doc h3 a {
+    color: var(--vp-c-brand-1);
+    text-decoration: none;
+  }
+}
+
+.dark .VPHome .VPFeatures .VPFeature:hover {
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
 }
 
 /* 自定义块样式 */

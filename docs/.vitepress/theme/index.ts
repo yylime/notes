@@ -30,6 +30,49 @@ export default {
     app.provide('DEV', process.env.NODE_ENV === 'development')
 
     if (typeof window !== 'undefined') {
+      const avatarAnimations = new WeakMap<HTMLElement, { animation: Animation; frame: number }>()
+
+      document.addEventListener('pointerover', (event) => {
+        if (event.pointerType !== 'mouse') return
+        const target = event.target
+        if (!(target instanceof Element)) return
+        const avatar = target.closest('.VPHero .image-src') as HTMLElement | null
+        if (!avatar || (event.relatedTarget instanceof Node && avatar.contains(event.relatedTarget))) return
+        if (avatarAnimations.has(avatar) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+        const startedAt = performance.now()
+        const animation = avatar.animate(
+          [
+            { transform: 'translate(-50%, -50%) rotate(0deg)' },
+            { transform: 'translate(-50%, -50%) rotate(360deg)' },
+          ],
+          { duration: 2400, iterations: Infinity, easing: 'linear' },
+        )
+        const updateSpeed = () => {
+          const progress = Math.min((performance.now() - startedAt) / 900, 1)
+          animation.playbackRate = 1 + 6 * progress
+          if (progress < 1) {
+            const frame = requestAnimationFrame(updateSpeed)
+            avatarAnimations.set(avatar, { animation, frame })
+          }
+        }
+        const frame = requestAnimationFrame(updateSpeed)
+        avatarAnimations.set(avatar, { animation, frame })
+      })
+
+      document.addEventListener('pointerout', (event) => {
+        const target = event.target
+        if (!(target instanceof Element)) return
+        const avatar = target.closest('.VPHero .image-src') as HTMLElement | null
+        if (!avatar || (event.relatedTarget instanceof Node && avatar.contains(event.relatedTarget))) return
+
+        const active = avatarAnimations.get(avatar)
+        if (!active) return
+        cancelAnimationFrame(active.frame)
+        active.animation.cancel()
+        avatarAnimations.delete(avatar)
+      })
+
       watch(
         () => router.route.data.relativePath,
         () =>
